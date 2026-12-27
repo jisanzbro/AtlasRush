@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AtlasRush · Getting started</title>
+  <link rel="icon" href="icons/48.png">
+  <style>
+    *{box-sizing:border-box}body{background:#151415;color:#f6efed;font:16px/1.45 "Helvetica Neue",Arial,sans-serif;
+      letter-spacing:-.018em;margin:0;color-scheme:dark}
+    main{max-width:960px;padding:42px 24px;margin:auto}
+    header,.row,footer{display:flex;align-items:center;gap:12px}
+    header{font-size:26px;font-weight:600;letter-spacing:-1.4px;margin-bottom:28px}
+    header img:last-child{margin-left:auto;width:105px}
+    h1,h2,p{margin:0;font-weight:500;line-height:1.1}
+    h1{font-size:clamp(35px,5vw,57px);letter-spacing:-.065em;margin-bottom:22px}
+    h2{font-size:26px;letter-spacing:-.045em;margin-bottom:10px}
+    p{color:#c9c3c4;line-height:1.45}
+    .grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+    section{border-radius:22px;padding:28px;background:#242324;overflow:hidden}
+    .wide{grid-column:1/-1}.hero{display:flex;align-items:center;justify-content:space-between;padding:28px 32px;
+      background:linear-gradient(110deg,#730031 20%,#4a0325 66%,#320619);position:relative;isolation:isolate}
+    .hero:before{position:absolute;content:"";inset:0;z-index:-1;background:radial-gradient(#ff839652 .6px,transparent .9px) 0 0/4px 4px;
+      mask-image:linear-gradient(90deg,transparent 20%,#000)}
+    .hero p{color:#ffe8ec;max-width:365px}.hero img{width:45%}
+    .step{display:grid;place-items:center;height:34px;width:34px;border:1px solid #ff99a9;color:#ff99a9;border-radius:50%;margin-bottom:29px}
+    .row,footer{justify-content:space-between;flex-wrap:wrap}
+    section p+p{margin-top:12px}strong{color:white;font-weight:500}a,#status{color:#ffacb9}
+    kbd{background:#f9e4e4;color:#5a0527;border-radius:6px;display:inline-block;padding:2px 7px;font:14px Arial}
+    code{color:white;font-size:14px;overflow-wrap:anywhere}
+    button{background:#ffa2b1;color:#420a18;border:0;font:500 15px Arial;padding:11px 18px;cursor:pointer;border-radius:35px}
+    button:hover{background:#ffbfcb}.bridge a{display:inline-block;margin-top:18px;text-underline-offset:4px}
+    footer{margin-top:24px;font-size:13px;color:#bcb6b8}
+    @media(max-width:640px){.grid{display:flex;flex-direction:column}section,.hero{padding:21px}.hero{flex-direction:column-reverse;gap:12px;align-items:flex-start}.hero img{width:59%;margin:auto}.row{margin-bottom:14px}main{padding:22px 14px}.step{margin-bottom:12px}}
+  </style>
+</head>
+<body>
+  <main>
+    <header><img src="icons/48.png" alt="" width="40">AtlasRush<img src="icons/japyloop.svg" alt="JapyLoop"></header>
+    <div class="grid">
+      <section class="wide hero">
+        <div><h1>Save the whole thing.<br>Or just a moment.</h1>
+        <p>Open a media page and click the AtlasRush icon or press <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd>.</p></div>
+        <img src="icons/keys.webp" alt="Violet A and graphite R keycaps">
+      </section>
+      <section>
+        <span class="step">01</span><h2>Choose the source</h2>
+        <p>Check the preview first. Open <strong>Sources</strong> to pick a different file or <strong>Add link</strong> to paste a URL. The bookmark keeps a link under <strong>Saved</strong> on this device.</p>
+      </section>
+      <section>
+        <span class="step">02</span><h2>Set the length</h2>
+        <p>Choose <strong>Full video</strong> or <strong>Clip</strong>. Drag the handles or enter a start time and duration, then preview the selection. Open <strong>Downloads</strong> to check progress.</p>
+      </section>
+      <section class="wide bridge">
+        <div class="row"><h2>Local Bridge</h2><button id="check">Check again</button></div>
+        <p role="status" id="status">Checking connection…</p>
+        <p>Direct files work immediately. Public media pages, streams, MP3 conversion and clips use the optional local helper. Find its exports in <code>~/Downloads/AtlasRush</code>.</p>
+        <a href="https://github.com/jisanzbro/AtlasRush#install-the-bridge" target="_blank" rel="noopener noreferrer">Get setup instructions ↗</a>
+      </section>
+    </div>
+    <footer>Use only media you have permission to download. Browser settings, protected playback, live recordings and sign-in-only media are unsupported.</footer>
+  </main>
+  <script src="guide.js"></script>
+</body>
+</html>
