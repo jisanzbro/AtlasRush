@@ -100,6 +100,7 @@
     }).catch(()=>{});
     document.documentElement.append(host);
     let current, clip, start, end, library = [], view = 'editor', bridge, preview, polling, busy = false;
+    let settings = {destinationMode:'default', customPath:'', display:'Downloads/AtlasRush'};
     let invalidField = null;
     const initialUrl = location.href;
     const notice = (msg = '', error = false) => {
@@ -473,6 +474,63 @@
       await toggle(current);
       notice($('#collect').classList.contains('on') ? 'Link saved on this device.' : 'Removed from saved links.');
     });
+    function renderDestination() {
+      const mode = settings.destinationMode || 'default';
+      $('#dest-label').textContent = settings.display || 'Downloads/AtlasRush';
+      $('#dest-btn').title = 'Save location: ' + (settings.display || 'Downloads/AtlasRush');
+      $('#dest-default').setAttribute('aria-pressed', String(mode === 'default'));
+      $('#dest-custom').setAttribute('aria-pressed', String(mode === 'custom'));
+      $('#dest-ask').setAttribute('aria-pressed', String(mode === 'ask'));
+      $('#dest-form').hidden = mode !== 'custom';
+      $('#dest-browse').hidden = !bridge;
+      if (mode === 'custom' && document.activeElement !== $('#dest-input')) {
+        $('#dest-input').value = settings.customPath || '';
+      }
+      $('#dest-hint').textContent = mode === 'ask'
+        ? 'Asks where to save each download.'
+        : mode === 'custom'
+          ? 'Enter a subfolder inside Downloads or a full local path. Full paths outside Downloads prompt for browser downloads.'
+          : 'Saves automatically to Downloads/AtlasRush with the AtlasRush Windows folder icon.';
+    }
+    on('#dest-btn', () => {
+      const panel = $('#dest-panel');
+      panel.hidden = !panel.hidden;
+      $('#dest-btn').setAttribute('aria-expanded', String(!panel.hidden));
+      if (!panel.hidden) renderDestination();
+    });
+    on('#dest-default', async () => {
+      settings = await send('setSettings', {destinationMode:'default', customPath:''});
+      renderDestination();
+      notice('Saving to Downloads/AtlasRush.');
+    });
+    on('#dest-custom', () => {
+      settings = {...settings, destinationMode:'custom'};
+      renderDestination();
+      $('#dest-input').focus();
+    });
+    on('#dest-ask', async () => {
+      settings = await send('setSettings', {destinationMode:'ask'});
+      renderDestination();
+      notice('AtlasRush will ask where to save each download.');
+    });
+    on('#dest-form', async e => {
+      e.preventDefault();
+      settings = await send('setSettings', {destinationMode:'custom', customPath:$('#dest-input').value});
+      renderDestination();
+      notice('Save location updated to ' + settings.display + '.');
+    }, 'submit');
+    on('#dest-browse', async () => {
+      const res = await send('pickFolder');
+      if (res?.canceled) return;
+      if (res?.settings) {
+        settings = res.settings;
+        renderDestination();
+        notice('Save location updated to ' + settings.display + '.');
+      }
+    });
+    on('#dest-open', async () => {
+      await send('openFolder');
+    });
     on('#setup', () => send('guide'));
     on('#download', async () => {
       if (busy || current.blocked || current.player?.mediaKeys) return;
@@ -486,8 +544,12 @@
       busy = true;
       updateStatus();
       try {
-        await send('save',{url:current.url, title: current.title, native, direct: !needBridge(current.kind),
+        const result = await send('save',{url:current.url, title: current.title, native, direct: !needBridge(current.kind),
           format:clip && current.kind === 'audio' ? 'mp3' : format, clip, start, end, duration:current.duration});
+        if (result?.canceled) {
+          notice('Download canceled.');
+          return;
+        }
         switchTo('jobs');
       } finally {
         busy = false;
@@ -504,12 +566,15 @@
     function listRow(row, jobs, saved) {
       const item = element('div','item');
       const badge = element('div','badge ' + (row.status || ''));
-      badge.innerHTML = icon(jobs ? (row.status === 'complete' ? 'check' : 'download') : row.kind);
+      const jobIcon = row.status === 'complete' ? 'check' :
+        ['failed','interrupted'].includes(row.status) ? 'alert' : 'download';
+      badge.innerHTML = icon(jobs ? jobIcon : row.kind);
       const info = element('div','fill');
-      const subtitle = jobs ? row.status + (row.pct != null ? ' · ' + row.pct + '%' : '') +
+      const subtitle = jobs ? row.status + (row.pct != null && row.status === 'running' ? ' · ' + row.pct + '%' : '') +
         (row.detail ? ' • ' + row.detail : '') : describe(row.kind) + '  ·  ' + domain(row.url);
-      info.append(element('h3','ellipsis',row.title), element('p','sub',subtitle));
-      info.title = row.url || row.title;
+      const subCls = jobs && ['failed','interrupted'].includes(row.status) ? 'sub error' : 'sub';
+      info.append(element('h3','ellipsis',row.title), element('p',subCls,subtitle));
+      info.title = row.path || row.url || row.title;
       if (jobs && row.status === 'running') {
         const bar = element('progress','');
         bar.max = 100;
@@ -530,7 +595,13 @@
         if (row.status === 'running' && !row.native) control('pause','Pause');
         if (row.status === 'paused') control('resume','Resume');
         if (['running','paused'].includes(row.status)) control('cancel','Cancel');
-        if (row.status === 'complete' && !row.native) control('show','Show');
+        if (row.status === 'complete' && ((row.native && row.path) || (!row.native && row.exists !== false))) control('show','Show');
+        if (['failed','interrupted','canceled'].includes(row.status) && row.request) {
+          action('Retry', async () => {
+            await send('retry', {id: row.id});
+            await renderList();
+          });
+        }
       } else {
         if (saved) action('Remove',async () => {await toggle(row); renderList();});
         action('Select',() => select(sources.find(s => s.url === row.url) || row));
@@ -593,6 +664,7 @@
     dialog.tabIndex = -1;
     dialog.focus({preventScroll:true});
     send('collection').then(list => {library = list; updateSaved(); if (view === 'saved') renderList();}).catch(e=>notice(e.message,true));
-    send('check').then(result => {bridge = result; updateStatus();}).catch(() => {bridge = null; updateStatus();});
+    send('getSettings').then(s => { if (s) { settings = s; renderDestination(); } }).catch(() => {});
+    send('check').then(result => {bridge = result; updateStatus(); renderDestination();}).catch(() => {bridge = null; updateStatus(); renderDestination();});
   };
 })();

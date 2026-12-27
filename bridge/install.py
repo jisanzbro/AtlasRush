@@ -64,7 +64,7 @@ def register(remove):
 def main():
     if sys.argv[1:] == ["--uninstall"]:
         register(True)
-        for file in ("host.py", "tools.json", "firefox.json", "chromium.json", LAUNCH.name):
+        for file in ("host.py", "atlasrush.ico", "tools.json", "firefox.json", "chromium.json", LAUNCH.name):
             (DEST / file).unlink(missing_ok=True)
         print("AtlasRush Bridge disconnected. Downloads and Python environment kept.")
         return
@@ -72,12 +72,25 @@ def main():
     if not cfg["ffmpeg"] or not cfg["ffprobe"] or not find_spec("yt_dlp"):
         sys.exit("Install FFmpeg, ffprobe and yt-dlp[default] first. See README.")
     DEST.mkdir(parents=True, exist_ok=True)
+    host_src = Path(__file__).with_name("host.py")
     host = DEST / "host.py"
-    shutil.copyfile(Path(__file__).with_name("host.py"), host)
+    shutil.copyfile(host_src, host)
+    ico_src = Path(__file__).with_name("atlasrush.ico")
+    ico_dest = DEST / "atlasrush.ico"
+    if ico_src.is_file():
+        shutil.copyfile(ico_src, ico_dest)
     (DEST / "tools.json").write_text(json.dumps(cfg), encoding="utf-8")
     if WIN:
         quoted = [p.replace("%", "%%") for p in (sys.executable, str(host))]
         LAUNCH.write_text('@echo off\nsetlocal DisableDelayedExpansion\n"{}" -I "{}"\n'.format(*quoted), encoding="mbcs")
+        if ico_dest.is_file():
+            sys.path.insert(0, str(DEST))
+            try:
+                import host as installed_host
+                folder = installed_host.resolve_destination(None, create=True, check_writable=False)
+                installed_host.apply_folder_icon(folder, ico_dest)
+            except Exception:
+                pass
     else:
         LAUNCH.write_text("#!/bin/sh\nexec " + shlex.join([sys.executable, "-I", str(host)]) + "\n")
         LAUNCH.chmod(0o700)

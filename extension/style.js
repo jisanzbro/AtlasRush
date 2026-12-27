@@ -153,9 +153,29 @@ footer{margin-top:17px;height:51px;border-top:1px solid #ffffff14;gap:6px}
 #paste{padding:0 2px;height:30px;font-size:13px;color:#e2dcdc}
 #paste:hover{background:none;color:#ff9cab}
 #paste svg{width:16px;height:16px;border:1px solid currentColor;border-radius:50%;padding:2px;stroke-width:2}
+.dest-pill{max-width:290px;padding:0 9px;height:28px;font-size:12px;color:#c9c1c4;background:#ffffff0a;border:1px solid #ffffff16;border-radius:99px;gap:6px;min-width:0}
+.dest-pill:hover,.dest-pill[aria-expanded=true]{color:var(--paper);background:#ffffff14;border-color:#ff96a655}
+.dest-pill svg{width:14px;height:14px;color:var(--rose)}
+#dest-panel{margin-top:12px;padding:12px 14px;border-radius:15px;background:#232123;border:1px solid #ffffff1a;display:flex;flex-direction:column;gap:10px}
+.dest-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dest-title{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--paper);margin-right:auto}
+.dest-title svg{width:15px;height:15px;color:var(--rose)}
+.dest-modes{display:inline-flex;background:#191819;border-radius:99px;padding:3px;gap:3px}
+.dest-modes button{height:26px;padding:0 10px;border-radius:99px;font-size:12px;color:#c2bdbd}
+.dest-modes button[aria-pressed=true]{background:var(--paper);color:#211e20}
+.dest-util{height:28px;padding:0 10px;border-radius:99px;font-size:12px;background:#302e2f;color:var(--paper)}
+.dest-util:hover{background:#464143}
+#dest-form{display:flex;align-items:center;gap:6px}
+#dest-input{flex:1;height:36px;padding:0 12px;border-radius:10px;background:#191819;border:1px solid #ffffff1a;color:var(--paper);font-size:13px}
+#dest-input:focus{border-color:var(--rose)}
+#dest-browse{height:36px;padding:0 12px;border-radius:10px;background:#302e2f;color:var(--paper);font-size:13px}
+#dest-browse:hover{background:#464143}
+#dest-form .primary{height:36px;padding:0 14px;border-radius:10px;font-size:13px}
+#dest-hint{font-size:12px;color:var(--soft);line-height:1.35}
 #note,#notice{padding:12px 15px;border-radius:12px;background:#372327;color:#ffc3ca;font-size:13px;overflow-wrap:anywhere}
 #note{grid-column:1/-1;gap:10px}
 #notice{margin-top:10px}
+#notice:not(.error){background:#272427;color:#efe9e8;border:1px solid #ffffff16}
 #note button{padding:6px 9px;border:1px solid currentColor;border-radius:20px}
 #list{min-height:290px;padding-top:3px}
 #list h2{font-size:35px;letter-spacing:-.06em;margin:5px 0 16px}
@@ -163,8 +183,11 @@ footer{margin-top:17px;height:51px;border-top:1px solid #ffffff14;gap:6px}
 .item:last-child{border-bottom:none}
 .item h3{font-size:16px;margin-bottom:3px;letter-spacing:-.03em}
 .item .sub{font-size:12px;color:var(--soft);overflow-wrap:anywhere}
+.item .sub.error{color:#ffb3bc}
 .item .badge{height:40px;width:40px;border-radius:50%;display:grid;place-items:center;border:1px solid #ffffff35;color:#f9dfdf}
 .item .badge.complete{color:#ffb7c4;border:1px solid #ff94a680}
+.item .badge.failed,.item .badge.interrupted{color:#ff8e96;border:1px solid #ff605e70;background:#ff605e14}
+.item .badge.canceled{color:#b3abae;border:1px solid #ffffff20}
 .actions{gap:6px}
 .item button{padding:0 13px;background:#302e2f;height:34px;border-radius:22px;font-size:13px}
 .item button:hover{background:#4b4346}
@@ -218,7 +241,7 @@ progress{display:block;width:100%;height:5px;accent-color:var(--rose);margin-top
   .fields label,.fields label:last-child{padding:8px 14px}.fields input{font-size:18px}
   .fields input.long{font-size:16px}
   #quick{display:none}.format{min-height:43px}.format select{font-size:15px}
-  footer{height:39px;margin-top:9px}.item{gap:6px}.item h3{font-size:14px}.item .badge{display:none}
+  footer{height:39px;margin-top:9px}.dest-pill{max-width:130px;padding:0 7px;height:26px;font-size:11px}#dest-form{flex-wrap:wrap}#dest-input{min-width:100%}.item{gap:6px}.item h3{font-size:14px}.item .badge{display:none}
   .item button{padding:0 9px;font-size:12px}.actions{flex-wrap:wrap;justify-content:flex-end;max-width:44%}
   #add{gap:4px}#add input,#add select,#add button{padding:0 8px;font-size:13px;max-width:100%}
   #list h2{font-size:28px}.between{width:22px;height:22px}

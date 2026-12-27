@@ -17,7 +17,9 @@
     stack:'m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5',
     globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',
     check:'m4 12 5 5L20 6', link:'m9 15 6-6m-3-3 2-2a4.3 4.3 0 0 1 6 6l-3 3m-5 5-2 2a4.3 4.3 0 0 1-6-6l3-3',
-    plus:'M12 4v16M4 12h16'
+    plus:'M12 4v16M4 12h16',
+    folder:'M3 6q0-1.5 1.5-1.5H9l2 2h8.5Q21 6.5 21 8v10q0 1.5-1.5 1.5h-15Q3 19.5 3 18Z',
+    alert:'M12 9v4m0 4h.01M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z'
   };
   const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[name] || icons.globe}"/></svg>`;
 
@@ -127,10 +129,28 @@
           <button class="primary" type="submit">Add</button></form>
         <div id="items"></div>
       </div>
+      <div id="dest-panel" hidden>
+        <div class="dest-head">
+          <span class="dest-title">${icon('folder')}<span>Save location</span></span>
+          <div class="dest-modes" role="group" aria-label="Download destination mode">
+            <button type="button" id="dest-default" aria-pressed="true">Default</button>
+            <button type="button" id="dest-custom" aria-pressed="false">Custom</button>
+            <button type="button" id="dest-ask" aria-pressed="false">Ask</button>
+          </div>
+          <button type="button" id="dest-open" class="dest-util" title="Open download folder">Open</button>
+        </div>
+        <form id="dest-form" hidden>
+          <input type="text" id="dest-input" placeholder="Subfolder (e.g. Videos/Clips) or full path" aria-label="Custom download folder" autocomplete="off" spellcheck="false">
+          <button type="button" id="dest-browse" hidden>Browse…</button>
+          <button type="submit" class="primary">Save</button>
+        </form>
+        <p id="dest-hint"></p>
+      </div>
       <div role="status" id="notice" hidden></div>
     </main>
     <footer>
       <button id="paste" class="plain">${icon('plus')}Add link</button>
+      <button id="dest-btn" class="plain dest-pill" title="Change save location" aria-label="Change save location" aria-expanded="false">${icon('folder')}<span class="ellipsis" id="dest-label">Downloads/AtlasRush</span></button>
       <div class="fill"></div>
       <button id="about" title="AtlasRush setup and help" aria-label="AtlasRush by JapyLoop · Setup and help">by ${wordmark}</button>
     </footer>

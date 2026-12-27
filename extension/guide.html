@@ -9,7 +9,7 @@
     *{box-sizing:border-box}body{background:#151415;color:#f6efed;font:16px/1.45 "Helvetica Neue",Arial,sans-serif;
       letter-spacing:-.018em;margin:0;color-scheme:dark}
     main{max-width:960px;padding:42px 24px;margin:auto}
-    header,.row,footer{display:flex;align-items:center;gap:12px}
+    header,.row,footer,.modes,.dest-form,.dest-actions{display:flex;align-items:center;gap:12px}
     header{font-size:26px;font-weight:600;letter-spacing:-1.4px;margin-bottom:28px}
     header img:last-child{margin-left:auto;width:105px}
     h1,h2,p{margin:0;font-weight:500;line-height:1.1}
@@ -25,11 +25,25 @@
     .hero p{color:#ffe8ec;max-width:365px}.hero img{width:45%}
     .step{display:grid;place-items:center;height:34px;width:34px;border:1px solid #ff99a9;color:#ff99a9;border-radius:50%;margin-bottom:29px}
     .row,footer{justify-content:space-between;flex-wrap:wrap}
-    section p+p{margin-top:12px}strong{color:white;font-weight:500}a,#status{color:#ffacb9}
+    section p+p{margin-top:12px}strong{color:white;font-weight:500}a,#status,#dest-status{color:#ffacb9}
+    #dest-status.error{color:#ff8089}
     kbd{background:#f9e4e4;color:#5a0527;border-radius:6px;display:inline-block;padding:2px 7px;font:14px Arial}
     code{color:white;font-size:14px;overflow-wrap:anywhere}
-    button{background:#ffa2b1;color:#420a18;border:0;font:500 15px Arial;padding:11px 18px;cursor:pointer;border-radius:35px}
-    button:hover{background:#ffbfcb}.bridge a{display:inline-block;margin-top:18px;text-underline-offset:4px}
+    button{background:#ffa2b1;color:#420a18;border:0;font:500 15px Arial;padding:11px 18px;cursor:pointer;border-radius:35px;transition:background-color .15s}
+    button:hover:not(:disabled){background:#ffbfcb}
+    button:disabled{opacity:.55;cursor:default}
+    button.secondary{background:#343234;color:#f6efed}
+    button.secondary:hover:not(:disabled){background:#474347}
+    .modes{background:#181718;border-radius:99px;padding:4px;gap:4px;width:fit-content;margin:14px 0 12px;flex-wrap:wrap}
+    .modes button{background:transparent;color:#c9c3c4;padding:8px 14px;font-size:14px}
+    .modes button[aria-pressed=true]{background:#f6f2ef;color:#211e20}
+    .dest-form{margin:12px 0;gap:8px;flex-wrap:wrap}
+    .dest-form[hidden]{display:none}
+    .dest-form input{flex:1;min-width:240px;height:44px;padding:0 14px;border-radius:12px;border:1px solid #ffffff22;background:#181718;color:#fff;font:15px Arial}
+    .dest-form input:focus{outline:2px solid #ffafbd;outline-offset:1px}
+    .dest-actions{gap:8px;flex-wrap:wrap}
+    .current-path{margin-top:6px;font-size:14px}
+    .bridge a{display:inline-block;margin-top:18px;text-underline-offset:4px}
     footer{margin-top:24px;font-size:13px;color:#bcb6b8}
     @media(max-width:640px){.grid{display:flex;flex-direction:column}section,.hero{padding:21px}.hero{flex-direction:column-reverse;gap:12px;align-items:flex-start}.hero img{width:59%;margin:auto}.row{margin-bottom:14px}main{padding:22px 14px}.step{margin-bottom:12px}}
   </style>
@@ -51,15 +65,38 @@
         <span class="step">02</span><h2>Set the length</h2>
         <p>Choose <strong>Full video</strong> or <strong>Clip</strong>. Drag the handles or enter a start time and duration, then preview the selection. Open <strong>Downloads</strong> to check progress.</p>
       </section>
+      <section class="wide destination">
+        <div class="row">
+          <h2>Save location</h2>
+          <div class="dest-actions">
+            <button type="button" id="open-folder" class="secondary">Open folder</button>
+            <button type="button" id="reset-dest" class="secondary">Reset default</button>
+          </div>
+        </div>
+        <p class="current-path">Active destination: <code id="active-dest">Downloads/AtlasRush</code></p>
+        <div class="modes" role="group" aria-label="Download destination mode">
+          <button type="button" id="mode-default" aria-pressed="true">Downloads/AtlasRush</button>
+          <button type="button" id="mode-custom" aria-pressed="false">Custom folder</button>
+          <button type="button" id="mode-ask" aria-pressed="false">Ask every time</button>
+        </div>
+        <form id="dest-form" class="dest-form" hidden>
+          <input type="text" id="dest-input" placeholder="Subfolder (e.g. Videos/Clips) or full local path" aria-label="Custom download folder" autocomplete="off" spellcheck="false">
+          <button type="button" id="browse-folder" class="secondary" hidden>Browse…</button>
+          <button type="submit" id="save-dest">Save</button>
+        </form>
+        <p role="status" id="dest-status"></p>
+        <p>Completed downloads save automatically to <code>Downloads/AtlasRush</code> by default. On Windows, the AtlasRush download folder uses the AtlasRush logo as its folder icon without modifying downloaded files.</p>
+      </section>
       <section class="wide bridge">
         <div class="row"><h2>Local Bridge</h2><button id="check">Check again</button></div>
         <p role="status" id="status">Checking connection…</p>
-        <p>Direct files work immediately. Public media pages, streams, MP3 conversion and clips use the optional local helper. Find its exports in <code>~/Downloads/AtlasRush</code>.</p>
+        <p>Direct files work immediately. Public media pages, streams, MP3 conversion, clips and folders outside Downloads use the optional local helper.</p>
         <a href="https://github.com/jisanzbro/AtlasRush#install-the-bridge" target="_blank" rel="noopener noreferrer">Get setup instructions ↗</a>
       </section>
     </div>
     <footer>Use only media you have permission to download. Browser settings, protected playback, live recordings and sign-in-only media are unsupported.</footer>
   </main>
+  <script src="core.js"></script>
   <script src="guide.js"></script>
 </body>
 </html>
