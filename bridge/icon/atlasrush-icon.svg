@@ -1,0 +1,26 @@
+<!-- AtlasRush stand-in icon (temporary). Colours sampled from the JapyLoop eye banner.
+     To swap in a new logo: replace this file (square viewBox, art filling the canvas),
+     delete or replace atlasrush-icon-small.svg, then run: python tools/render_icon.py -->
+<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="sphere" cx="92" cy="76" r="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ef3a4b"/><stop offset=".3" stop-color="#cc1b2e"/><stop offset=".65" stop-color="#911120"/><stop offset=".9" stop-color="#4c101c"/><stop offset="1" stop-color="#1f0c16"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="30" y1="30" x2="226" y2="226" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fef8e2"/><stop offset=".14" stop-color="#ffc991"/><stop offset=".3" stop-color="#f09056" stop-opacity=".7"/><stop offset=".5" stop-color="#cc1b2e" stop-opacity=".35"/><stop offset=".72" stop-color="#518abe" stop-opacity=".6"/><stop offset=".88" stop-color="#74d5fc"/><stop offset="1" stop-color="#d0ebfb"/>
+    </linearGradient>
+    <linearGradient id="arrow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fef8e2"/><stop offset="1" stop-color="#ffd8b0"/></linearGradient>
+    <clipPath id="clip"><circle cx="128" cy="128" r="122"/></clipPath>
+  </defs>
+  <circle cx="128" cy="128" r="124" fill="#0a0d16"/>
+  <circle cx="128" cy="128" r="121" fill="url(#sphere)"/>
+  <g clip-path="url(#clip)" fill="none" stroke="#ffd2c0" stroke-opacity=".16" stroke-width="7">
+    <ellipse cx="128" cy="128" rx="52" ry="122"/>
+    <path d="M6 98 Q128 120 250 98"/>
+    <path d="M6 158 Q128 180 250 158"/>
+  </g>
+  <circle cx="128" cy="128" r="119" fill="none" stroke="url(#ring)" stroke-width="7"/>
+  <path d="M104 46 H152 V124 H190 L128 192 L66 124 H104 Z" fill="#1f0c16" opacity=".35" transform="translate(0 6)" stroke="#1f0c16" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M104 46 H152 V124 H190 L128 192 L66 124 H104 Z" fill="url(#arrow)" stroke="url(#arrow)" stroke-width="14" stroke-linejoin="round"/>
+  <rect x="70" y="206" width="116" height="20" rx="10" fill="#fef8e2"/>
+</svg>
