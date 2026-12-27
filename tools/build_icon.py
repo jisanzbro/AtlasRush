@@ -1,12 +1,15 @@
-"""Build bridge/atlasrush.ico from the existing AtlasRush PNG logo assets (stdlib only)."""
+"""Pack bridge/icon/png/*.png into bridge/atlasrush.ico (stdlib only).
+
+The PNGs are rendered from bridge/icon/atlasrush-icon.svg by tools/render_icon.py.
+"""
 from pathlib import Path
 import struct
 
 BASE = Path(__file__).resolve().parents[1]
-ICONS_DIR = BASE / "extension" / "icons"
+ICONS_DIR = BASE / "bridge" / "icon" / "png"
 OUTPUT = BASE / "bridge" / "atlasrush.ico"
 PNG_SIG = b"\x89PNG\r\n\x1a\n"
-SIZES = (16, 32, 48, 128)
+SIZES = (16, 20, 24, 32, 40, 48, 64, 96, 128, 256)
 
 
 def build_ico(icons_dir=ICONS_DIR, output=OUTPUT, sizes=SIZES):

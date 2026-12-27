@@ -1,0 +1,12 @@
+<!-- Simplified AtlasRush stand-in for 24 px and smaller: no globe lines, heavier arrow. -->
+<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="sphere" cx="92" cy="76" r="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ef3a4b"/><stop offset=".35" stop-color="#cc1b2e"/><stop offset=".8" stop-color="#911120"/><stop offset="1" stop-color="#4c101c"/>
+    </radialGradient>
+  </defs>
+  <circle cx="128" cy="128" r="126" fill="#1f0c16"/>
+  <circle cx="128" cy="128" r="116" fill="url(#sphere)"/>
+  <path d="M98 36 H158 V114 H204 L128 198 L52 114 H98 Z" fill="#fef8e2" stroke="#fef8e2" stroke-width="14" stroke-linejoin="round"/>
+  <rect x="60" y="204" width="136" height="32" rx="16" fill="#fef8e2"/>
+</svg>

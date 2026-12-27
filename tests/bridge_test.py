@@ -89,18 +89,21 @@ class Validation(unittest.TestCase):
 
 
 class FolderIcon(unittest.TestCase):
-    def test_ico_asset_embeds_existing_logo_pngs(self):
+    def test_ico_asset_embeds_every_windows_size(self):
         ico = ROOT_DIR / "bridge" / "atlasrush.ico"
         self.assertTrue(ico.is_file(), "bridge/atlasrush.ico should exist")
         raw = ico.read_bytes()
+        sizes = (16, 20, 24, 32, 40, 48, 64, 96, 128, 256)
         reserved, icon_type, count = struct.unpack("<HHH", raw[:6])
-        self.assertEqual((reserved, icon_type, count), (0, 1, 4))
-        for idx, size in enumerate((16, 32, 48, 128)):
+        self.assertEqual((reserved, icon_type, count), (0, 1, len(sizes)))
+        for idx, size in enumerate(sizes):
             entry = raw[6 + idx * 16:6 + (idx + 1) * 16]
             w, h, _, _, planes, bpp, length, offset = struct.unpack("<BBBBHHII", entry)
-            self.assertEqual((w, h, planes, bpp), (size, size, 1, 32))
-            png_bytes = (ROOT_DIR / "extension" / "icons" / f"{size}.png").read_bytes()
+            stored = 0 if size >= 256 else size
+            self.assertEqual((w, h, planes, bpp), (stored, stored, 1, 32))
+            png_bytes = (ROOT_DIR / "bridge" / "icon" / "png" / f"{size}.png").read_bytes()
             self.assertEqual(raw[offset:offset + length], png_bytes)
+            self.assertEqual(struct.unpack(">II", png_bytes[16:24]), (size, size))
 
     @unittest.skipUnless(os.name == "nt", "Windows folder icon test")
     def test_windows_folder_icon_and_untouched_files(self):
