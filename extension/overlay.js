@@ -17,7 +17,7 @@
     return response.value;
   }
 
-  function discover(focus) {
+  function discover(focus, hint = {}) {
     const result = new Map();
     const pageName = title(document.querySelector('meta[property="og:title"]')?.content || document.title);
     const poster = safe(document.querySelector('meta[property="og:image"]')?.content, location.href);
@@ -43,7 +43,7 @@
     }
     if (focus && !result.has(focus)) {
       const img = [...document.images].find(im => im.currentSrc === focus);
-      add(focus, img ? 'image' : kind(focus), img?.alt || label(focus));
+      add(focus, img ? 'image' : kind(focus), img?.alt || hint.title || label(focus), hint.poster ? {poster: safe(hint.poster)} : {});
     }
     for (const el of document.querySelectorAll('meta[property="og:video"],meta[property="og:video:url"],meta[property="og:audio"]')) {
       const url = safe(el.content, document.baseURI);
@@ -74,12 +74,12 @@
     return [...result.values()].sort((a,b) => Number(b.url === focus) - Number(a.url === focus));
   }
 
-  globalThis.atlasShow = function(focus) {
+  globalThis.atlasShow = function(focus, hint = {}) {
     if (globalThis.atlasClose) {
       globalThis.atlasClose();
       if (!focus) return;
     }
-    const sources = discover(focus);
+    const sources = discover(focus, hint || {});
     if (!sources.length) return;
     const host = document.createElement('div');
     const root = host.attachShadow({mode:'closed'});
