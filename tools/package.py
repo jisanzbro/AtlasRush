@@ -20,7 +20,7 @@ def build(browser):
         manifest["browser_specific_settings"] = {
             "gecko":{"id":"atlasrush@jisanzbro.github.io", "strict_min_version":"140.0",
                      "data_collection_permissions":{"required":["none"]}}}
-    files = ["manifest.json", "core.js", "background.js", "style.js", "badge.js", "icons/keys.webp", "face.js", "icons/japyloop.svg", "icons/atlas.svg", "overlay.js",
+    files = ["manifest.json", "core.js", "background.js", "style.js", "badge.js", "icons/keys.webp", "face.js", "icons/japyloop.svg", "icons/atlas.svg", "overlay.js", "clean-core.js", "clean.js",
              "guide.js", "guide.html", *[f"icons/{s}.png" for s in (16, 32, 48, 128)]]
     archive = OUT / f"AtlasRush-{browser}.zip"
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as z:

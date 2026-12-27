@@ -21,12 +21,13 @@ api.runtime.onInstalled.addListener(async () => {
   ensureFolderIcon();
 });
 
-async function open(tab, target = '') {
+async function open(tab, target = '', hint = {}) {
   if (!tab?.id || !safe(tab.url)) return guide();
   try {
     const destination = {tabId: tab.id};
+    const details = {title: title(hint.title || ''), poster: safe(hint.poster || '')};
     await api.scripting.executeScript({target: destination, files: ['core.js','style.js','badge.js','face.js','overlay.js']});
-    await api.scripting.executeScript({target: destination, func: url => globalThis.atlasShow(url), args: [safe(target)]});
+    await api.scripting.executeScript({target: destination, func: (url, info) => globalThis.atlasShow(url, info), args: [safe(target), details]});
   } catch { await guide(); }
 }
 api.action.onClicked.addListener(tab => open(tab));
@@ -330,6 +331,13 @@ async function handle(m, sender) {
       return transfer(job.request);
     }
     case 'collection': return library();
+    // From the clean view's card: open the AtlasRush editor focused on that video.
+    case 'openAtlas': {
+      const url = safe(m.url);
+      if (!url) throw Error('Invalid link.');
+      await open(sender.tab, url, {title: m.title, poster: m.poster});
+      return true;
+    }
     case 'toggle': {
       const url = safe(m.url);
       if (!url) throw Error('Invalid link.');
